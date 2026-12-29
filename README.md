@@ -1,14 +1,5 @@
 # ViraStak — 90-Day Brand Authority Programme
 
-The landing page belongs in the `90days/` directory (no space).
+The landing page is `index.html` in the repository root.
 
-Expected repository structure:
-
-```text
-README.md
-90days/
-  index.html
-  README-HOSTINGER.txt
-```
-
-For Hostinger, upload the contents of `90days/` into the website's `public_html` directory so the entry point is `public_html/index.html`.
+For Hostinger, upload `index.html` directly into `public_html` so the website entry point is `public_html/index.html`.
