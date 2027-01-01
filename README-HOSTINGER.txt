@@ -1,11 +1,12 @@
-VIRASTAK LANDING PAGE — HOSTINGER UPLOAD
+VIRASTAK NEXT.JS APPLICATION — HOSTINGER DEPLOYMENT
 
-The landing page file is located at the repository root: index.html
+This repository is now a Next.js application, not a static HTML site.
 
-HOSTINGER UPLOAD
-1. Open Hostinger hPanel → File Manager → public_html.
-2. Upload index.html directly into public_html.
-3. The final website path must be public_html/index.html.
-4. Test the page on desktop and mobile.
+Requirements: Hostinger Node.js / Next.js Web App hosting and Node.js 20.9 or later.
 
-This is a static, self-contained HTML page. No database, PHP, Node.js, or build process is required.
+Build command: npm run build
+Start command: npm start
+
+Connect the GitHub repository to a Hostinger Node.js Web App. Do not upload the source files into public_html as a static website.
+
+The current migration preserves the existing funnel design and WhatsApp/email enquiry interactions. Page markup is in content/landing-page.ts and styling is in app/globals.css.
