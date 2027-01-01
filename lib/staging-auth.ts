@@ -21,7 +21,7 @@ export function isValidBasicAuth(authorization: string | null): boolean {
     return false;
   }
 
-  const match = /^Basic\s+([A-Za-z0-9+/]+={0,2})$/i.exec(authorization.trim());
+  const match = /^Basic\\s+([A-Za-z0-9+/]+={0,2})$/i.exec(authorization.trim());
   if (!match) return false;
 
   try {
@@ -35,10 +35,11 @@ export function isValidBasicAuth(authorization: string | null): boolean {
     const username = credentials.slice(0, separator);
     const password = credentials.slice(separator + 1);
 
-    return (
-      constantTimeEqual(username, expectedUsername) &&
-      constantTimeEqual(password, expectedPassword)
-    );
+    // Evaluate both comparisons so a username mismatch does not skip the
+    // password comparison.
+    const usernameMatches = constantTimeEqual(username, expectedUsername);
+    const passwordMatches = constantTimeEqual(password, expectedPassword);
+    return usernameMatches && passwordMatches;
   } catch {
     return false;
   }
