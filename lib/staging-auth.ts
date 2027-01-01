@@ -21,7 +21,7 @@ export function isValidBasicAuth(authorization: string | null): boolean {
     return false;
   }
 
-  const match = /^Basic\\s+([A-Za-z0-9+/]+={0,2})$/i.exec(authorization.trim());
+  const match = /^Basic\s+([A-Za-z0-9+/]+={0,2})$/i.exec(authorization.trim());
   if (!match) return false;
 
   try {
